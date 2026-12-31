@@ -10,7 +10,21 @@ workflows:
           set -e
           PROJECT=$(find . -name "ZhiXingGate.xcodeproj" -type d | head -n 1)
           echo "找到工程: $PROJECT"
-          xcodebuild -project "$PROJECT" -scheme ZhiXingGate -configuration Release -destination 'generic/platform=iOS' -derivedDataPath build/DerivedData CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" SDKROOT=iphoneos SUPPORTED_PLATFORMS="iphoneos iphonesimulator" build
+          PBX="$PROJECT/project.pbxproj"
+          python3 - "$PBX" <<'PYEOF'
+          import sys, re
+          p = sys.argv[1]
+          s = open(p).read()
+          if 'SDKROOT' not in s:
+              s = s.replace('IPHONEOS_DEPLOYMENT_TARGET = 16.0;',
+                  'IPHONEOS_DEPLOYMENT_TARGET = 16.0;\n\t\t\t\tSDKROOT = iphoneos;\n\t\t\t\tSUPPORTED_PLATFORMS = "iphoneos iphonesimulator";')
+              open(p, 'w').write(s)
+              print('已补 SDKROOT/SUPPORTED_PLATFORMS')
+          else:
+              print('SDKROOT 已存在')
+          PYEOF
+          grep -n "SDKROOT" "$PBX" | head
+          xcodebuild -project "$PROJECT" -scheme ZhiXingGate -configuration Release -destination 'generic/platform=iOS' -derivedDataPath build/DerivedData CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" build
           APP=$(find build/DerivedData -name "ZhiXingGate.app" -type d | head -n 1)
           echo "APP路径: $APP"
           ls -la "$APP"
