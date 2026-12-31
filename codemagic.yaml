@@ -12,7 +12,7 @@ workflows:
           echo "找到工程: $PROJECT"
           PBX="$PROJECT/project.pbxproj"
           python3 - "$PBX" <<'PYEOF'
-          import sys, re
+          import sys
           p = sys.argv[1]
           s = open(p).read()
           if 'SDKROOT' not in s:
@@ -20,18 +20,28 @@ workflows:
                   'IPHONEOS_DEPLOYMENT_TARGET = 16.0;\n\t\t\t\tSDKROOT = iphoneos;\n\t\t\t\tSUPPORTED_PLATFORMS = "iphoneos iphonesimulator";')
               open(p, 'w').write(s)
               print('已补 SDKROOT/SUPPORTED_PLATFORMS')
-          else:
-              print('SDKROOT 已存在')
           PYEOF
-          grep -n "SDKROOT" "$PBX" | head
+          PLIST=$(find . -path "*ZhiXingGate/Info.plist" | head -n 1)
+          echo "Info.plist: $PLIST"
+          python3 - "$PLIST" <<'PYEOF'
+          import sys
+          p = sys.argv[1]
+          s = open(p).read()
+          if 'CFBundleExecutable' not in s:
+              s = s.replace('</dict>\n</plist>',
+                  '\t<key>CFBundleExecutable</key>\n\t<string>$(EXECUTABLE_NAME)</string>\n</dict>\n</plist>')
+              open(p, 'w').write(s)
+              print('已补 CFBundleExecutable')
+          PYEOF
+          grep -A1 CFBundleExecutable "$PLIST"
           xcodebuild -project "$PROJECT" -scheme ZhiXingGate -configuration Release -destination 'generic/platform=iOS' -derivedDataPath build/DerivedData CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" build
           APP=$(find build/DerivedData -name "ZhiXingGate.app" -type d | head -n 1)
           echo "APP路径: $APP"
           ls -la "$APP"
+          /usr/libexec/PlistBuddy -c "Print :CFBundleExecutable" "$APP/Info.plist"
           rm -rf build/Payload build/ZhiXingGate-unsigned.ipa
           mkdir -p build/Payload
           ditto "$APP" "build/Payload/ZhiXingGate.app"
-          ls -la build/Payload/ZhiXingGate.app
           (cd build && ditto -c -k --sequesterRsrc --keepParent Payload ZhiXingGate-unsigned.ipa)
           unzip -l build/ZhiXingGate-unsigned.ipa | head -n 30
     artifacts:
