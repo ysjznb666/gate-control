@@ -1,0 +1,53 @@
+<view class="page">
+  <view class="title">蓝牙开门</view>
+  <view class="sub">靠近门闸时用蓝牙直连开门，不依赖网络。状态：{{status}}</view>
+
+  <view class="card">
+    <view class="label">选择门闸</view>
+    <view style="display:flex;gap:16rpx;flex-wrap:wrap">
+      <view wx:for="{{gates}}" wx:key="id" bindtap="pickGate" data-id="{{item.id}}"
+        style="padding:14rpx 26rpx;border-radius:999rpx;background:{{gateId===item.id?'#1677ff':'#eef1f6'}};color:{{gateId===item.id?'#fff':'#333'}}">{{item.name}}</view>
+    </view>
+    <view class="label" style="margin-top:28rpx">蓝牙模块类型（预置参数）</view>
+    <picker range="{{profiles}}" range-key="name" value="{{profileIndex}}" bindchange="pickProfile">
+      <view class="picker">{{profiles[profileIndex].name}} ›</view>
+    </picker>
+    <view class="sub" style="margin:12rpx 0 0">{{profiles[profileIndex].pairingNote}}</view>
+    <view class="sub" style="margin:0">服务 {{profiles[profileIndex].serviceUUID || '自定义'}} / 写 {{profiles[profileIndex].writeUUID || '自定义'}}</view>
+
+    <block wx:if="{{profiles[profileIndex].id==='custom'}}">
+      <input placeholder="服务 UUID" value="{{customService}}" data-k="customService" bindinput="onInput" style="margin-top:20rpx"/>
+      <input placeholder="写特征 UUID" value="{{customWrite}}" data-k="customWrite" bindinput="onInput"/>
+      <input placeholder="通知特征 UUID（可空）" value="{{customNotify}}" data-k="customNotify" bindinput="onInput"/>
+    </block>
+
+    <view class="label" style="margin-top:28rpx">我的匹配码（设备端设置的，选填）</view>
+    <input placeholder="如设备设置了匹配码/连接密码在此填写" value="{{matchCode}}" data-k="matchCode" bindinput="onInput"/>
+    <view class="label">开门指令（按设备手册填写）</view>
+    <view style="display:flex;gap:16rpx;margin-bottom:20rpx">
+      <view bindtap="setFormat" data-f="ascii" style="padding:12rpx 30rpx;border-radius:999rpx;background:{{commandFormat==='ascii'?'#1677ff':'#eef1f6'}};color:{{commandFormat==='ascii'?'#fff':'#333'}}">ASCII 文本</view>
+      <view bindtap="setFormat" data-f="hex" style="padding:12rpx 30rpx;border-radius:999rpx;background:{{commandFormat==='hex'?'#1677ff':'#eef1f6'}};color:{{commandFormat==='hex'?'#fff':'#333'}}">十六进制</view>
+    </view>
+    <input placeholder="{{commandFormat==='hex'?'如 A1 01 01 A3':'如 OPEN 或 {code}OPEN'}}" value="{{command}}" data-k="command" bindinput="onInput"/>
+    <view class="sub" style="margin:0">指令中写 {code} 会替换为上面的匹配码；不写且填了匹配码时自动拼在指令前。</view>
+    <view class="btn btn-grey" bindtap="saveOnly" style="margin-top:24rpx">保存匹配码与指令</view>
+  </view>
+
+  <view class="card">
+    <view style="display:flex;justify-content:space-between;align-items:center;margin-bottom:20rpx"><view>靠近自动匹配开门</view><switch checked="{{autoOpen}}" bindchange="toggleAuto"/></view>
+    <view class="sub" style="margin:0 0 20rpx">首次手动连接并保存匹配码后，之后扫描到该门闸设备会自动识别模块协议、自动连接并发送已保存匹配码开门。</view>
+    <view class="btn" bindtap="scan">{{scanning?'停止扫描':'扫描附近蓝牙设备'}}</view>
+    <view wx:for="{{devices}}" wx:key="deviceId" class="device" bindtap="connect" data-id="{{item.deviceId}}" data-name="{{item.name}}">
+      <view>
+        <view>{{item.name}} <text wx:if="{{connectedId===item.deviceId}}" style="color:#1677ff">（已连接）</text></view>
+        <view class="sub" style="margin:4rpx 0 0">{{item.guess ? '疑似 '+item.guess : '未知模块，可选自定义'}} · 信号 {{item.RSSI}} dBm</view>
+      </view>
+      <view style="color:#1677ff">{{connectedId===item.deviceId?'':'连接 ›'}}</view>
+    </view>
+    <view class="sub" wx:if="{{!devices.length}}" style="margin:20rpx 0 0">暂无设备。点扫描后靠近门闸，列表按信号强度排序，信号最强的通常就是门闸。</view>
+    <view wx:if="{{connectedId}}" class="btn btn-grey" bindtap="disconnect" style="margin-top:20rpx">断开连接</view>
+  </view>
+
+  <view bindtap="openByBle" style="width:320rpx;height:320rpx;margin:40rpx auto;border-radius:50%;background:linear-gradient(180deg,#2b8cff,#1677ff);color:#fff;display:flex;align-items:center;justify-content:center;font-size:48rpx;box-shadow:0 20rpx 50rpx rgba(22,119,255,.35)">{{sending?'发送中…':'蓝牙开门'}}</view>
+  <view class="sub" style="text-align:center" wx:if="{{lastReply}}">设备回执：{{lastReply}}</view>
+</view>

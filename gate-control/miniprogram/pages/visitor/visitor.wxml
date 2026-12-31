@@ -1,0 +1,9 @@
+<view class="page"><view class="title">访客邀请</view><view class="sub">生成访客码发给客人，在门禁键盘输入即可开门（限3次）</view>
+<view style="display:flex;gap:16rpx;flex-wrap:wrap;margin-bottom:24rpx">
+<view wx:for="{{gates}}" wx:key="id" bindtap="pick" data-id="{{item.id}}"
+ style="padding:18rpx 28rpx;border-radius:999rpx;background:{{sel===item.id?'#1677ff':'#fff'}};color:{{sel===item.id?'#fff':'#333'}}">{{item.name}}</view></view>
+<input placeholder="访客姓名" bindinput="onName"/><input placeholder="有效小时数，如 4" type="number" bindinput="onHours"/>
+<view class="btn" bindtap="create">生成访客码</view>
+<view class="card" wx:if="{{result}}" style="margin-top:32rpx;text-align:center">
+<view style="font-size:72rpx;letter-spacing:12rpx">{{result.visitor.code}}</view>
+<view class="sub">有效期至 {{result.expireAt}}</view><view class="btn btn-grey" bindtap="copy">复制分享</view></view></view>

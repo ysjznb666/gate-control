@@ -1,0 +1,7 @@
+<view class="page"><view class="title">我的</view><view class="sub">{{user?user.phone:''}}</view>
+<view class="card"><view>房屋绑定：{{user&&user.house?user.house.building+' '+user.house.room:'未绑定'}}</view>
+<view class="sub">已授权闸口：{{user?user.gateIds.length:0}} 个</view></view>
+<view class="card" bindtap="visitor">访客邀请 ›</view>
+<view class="card" bindtap="community">切换/注册小区 ›</view>
+<view class="card" bindtap="family">家人管理 ›</view>
+<view class="btn btn-grey" bindtap="logout">退出登录</view></view>

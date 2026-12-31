@@ -1,0 +1,264 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = { };
+	objectVersion = 56;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		A1B2C3D4E5F6000000000200 /* ZhiXingGateApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F6000000000100 /* ZhiXingGateApp.swift */; };
+		A1B2C3D4E5F6000000000201 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F6000000000101 /* ContentView.swift */; };
+		A1B2C3D4E5F6000000000202 /* Models.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F6000000000102 /* Models.swift */; };
+		A1B2C3D4E5F6000000000203 /* APIService.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F6000000000103 /* APIService.swift */; };
+		A1B2C3D4E5F6000000000204 /* BLEProfiles.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F6000000000104 /* BLEProfiles.swift */; };
+		A1B2C3D4E5F6000000000205 /* BluetoothManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F6000000000105 /* BluetoothManager.swift */; };
+		A1B2C3D4E5F6000000000206 /* LoginView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F6000000000106 /* LoginView.swift */; };
+		A1B2C3D4E5F6000000000207 /* HomeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F6000000000107 /* HomeView.swift */; };
+		A1B2C3D4E5F6000000000208 /* CommunityView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F6000000000108 /* CommunityView.swift */; };
+		A1B2C3D4E5F6000000000209 /* QRCodeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F6000000000109 /* QRCodeView.swift */; };
+		A1B2C3D4E5F6000000000210 /* VisitorView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F6000000000110 /* VisitorView.swift */; };
+		A1B2C3D4E5F6000000000211 /* RecordsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F6000000000111 /* RecordsView.swift */; };
+		A1B2C3D4E5F6000000000212 /* MineView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F6000000000112 /* MineView.swift */; };
+		A1B2C3D4E5F6000000000213 /* BluetoothView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F6000000000113 /* BluetoothView.swift */; };
+		A1B2C3D4E5F6000000000018 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F6000000000017 /* Assets.xcassets */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		A1B2C3D4E5F6000000000100 /* ZhiXingGateApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ZhiXingGateApp.swift; sourceTree = "<group>"; };
+		A1B2C3D4E5F6000000000101 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
+		A1B2C3D4E5F6000000000102 /* Models.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Models.swift; sourceTree = "<group>"; };
+		A1B2C3D4E5F6000000000103 /* APIService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = APIService.swift; sourceTree = "<group>"; };
+		A1B2C3D4E5F6000000000104 /* BLEProfiles.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BLEProfiles.swift; sourceTree = "<group>"; };
+		A1B2C3D4E5F6000000000105 /* BluetoothManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BluetoothManager.swift; sourceTree = "<group>"; };
+		A1B2C3D4E5F6000000000106 /* LoginView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LoginView.swift; sourceTree = "<group>"; };
+		A1B2C3D4E5F6000000000107 /* HomeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeView.swift; sourceTree = "<group>"; };
+		A1B2C3D4E5F6000000000108 /* CommunityView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CommunityView.swift; sourceTree = "<group>"; };
+		A1B2C3D4E5F6000000000109 /* QRCodeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QRCodeView.swift; sourceTree = "<group>"; };
+		A1B2C3D4E5F6000000000110 /* VisitorView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VisitorView.swift; sourceTree = "<group>"; };
+		A1B2C3D4E5F6000000000111 /* RecordsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RecordsView.swift; sourceTree = "<group>"; };
+		A1B2C3D4E5F6000000000112 /* MineView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MineView.swift; sourceTree = "<group>"; };
+		A1B2C3D4E5F6000000000113 /* BluetoothView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BluetoothView.swift; sourceTree = "<group>"; };
+		A1B2C3D4E5F6000000000017 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		A1B2C3D4E5F6000000000019 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		A1B2C3D4E5F6000000000007 /* ZhiXingGate.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = ZhiXingGate.app; sourceTree = BUILT_PRODUCTS_DIR; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		A1B2C3D4E5F6000000000010 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		A1B2C3D4E5F6000000000003 = {
+			isa = PBXGroup;
+			children = (
+				A1B2C3D4E5F6000000000004 /* ZhiXingGate */,
+				A1B2C3D4E5F6000000000007 /* ZhiXingGate.app */,
+			);
+			sourceTree = "<group>";
+		};
+		A1B2C3D4E5F6000000000004 /* ZhiXingGate */ = {
+			isa = PBXGroup;
+			children = (
+				A1B2C3D4E5F6000000000100 /* ZhiXingGateApp.swift */,
+				A1B2C3D4E5F6000000000101 /* ContentView.swift */,
+				A1B2C3D4E5F6000000000102 /* Models.swift */,
+				A1B2C3D4E5F6000000000103 /* APIService.swift */,
+				A1B2C3D4E5F6000000000104 /* BLEProfiles.swift */,
+				A1B2C3D4E5F6000000000105 /* BluetoothManager.swift */,
+				A1B2C3D4E5F6000000000005 /* Views */,
+				A1B2C3D4E5F6000000000017 /* Assets.xcassets */,
+				A1B2C3D4E5F6000000000019 /* Info.plist */,
+			);
+			path = ZhiXingGate;
+			sourceTree = "<group>";
+		};
+		A1B2C3D4E5F6000000000005 /* Views */ = {
+			isa = PBXGroup;
+			children = (
+				A1B2C3D4E5F6000000000106 /* LoginView.swift */,
+				A1B2C3D4E5F6000000000107 /* HomeView.swift */,
+				A1B2C3D4E5F6000000000108 /* CommunityView.swift */,
+				A1B2C3D4E5F6000000000109 /* QRCodeView.swift */,
+				A1B2C3D4E5F6000000000110 /* VisitorView.swift */,
+				A1B2C3D4E5F6000000000111 /* RecordsView.swift */,
+				A1B2C3D4E5F6000000000112 /* MineView.swift */,
+				A1B2C3D4E5F6000000000113 /* BluetoothView.swift */,
+			);
+			path = Views;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		A1B2C3D4E5F6000000000006 /* ZhiXingGate */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = A1B2C3D4E5F6000000000014 /* Build configuration list for PBXNativeTarget "ZhiXingGate" */;
+			buildPhases = (
+				A1B2C3D4E5F6000000000008 /* Sources */,
+				A1B2C3D4E5F6000000000010 /* Frameworks */,
+				A1B2C3D4E5F6000000000009 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = ZhiXingGate;
+			productReference = A1B2C3D4E5F6000000000007 /* ZhiXingGate.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		A1B2C3D4E5F6000000000001 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 1500;
+				LastUpgradeCheck = 1500;
+				TargetAttributes = {
+					A1B2C3D4E5F6000000000006 = {
+						CreatedOnToolsVersion = 15.0;
+					};
+				};
+			};
+			buildConfigurationList = A1B2C3D4E5F6000000000011 /* Build configuration list for PBXProject "ZhiXingGate" */;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = A1B2C3D4E5F6000000000003;
+			productRefGroup = A1B2C3D4E5F6000000000003;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				A1B2C3D4E5F6000000000006 /* ZhiXingGate */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		A1B2C3D4E5F6000000000009 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A1B2C3D4E5F6000000000018 /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		A1B2C3D4E5F6000000000008 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A1B2C3D4E5F6000000000200 /* ZhiXingGateApp.swift in Sources */,
+				A1B2C3D4E5F6000000000201 /* ContentView.swift in Sources */,
+				A1B2C3D4E5F6000000000202 /* Models.swift in Sources */,
+				A1B2C3D4E5F6000000000203 /* APIService.swift in Sources */,
+				A1B2C3D4E5F6000000000204 /* BLEProfiles.swift in Sources */,
+				A1B2C3D4E5F6000000000205 /* BluetoothManager.swift in Sources */,
+				A1B2C3D4E5F6000000000206 /* LoginView.swift in Sources */,
+				A1B2C3D4E5F6000000000207 /* HomeView.swift in Sources */,
+				A1B2C3D4E5F6000000000208 /* CommunityView.swift in Sources */,
+				A1B2C3D4E5F6000000000209 /* QRCodeView.swift in Sources */,
+				A1B2C3D4E5F6000000000210 /* VisitorView.swift in Sources */,
+				A1B2C3D4E5F6000000000211 /* RecordsView.swift in Sources */,
+				A1B2C3D4E5F6000000000212 /* MineView.swift in Sources */,
+				A1B2C3D4E5F6000000000213 /* BluetoothView.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		A1B2C3D4E5F6000000000012 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		A1B2C3D4E5F6000000000013 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+		A1B2C3D4E5F6000000000015 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = "";
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = ZhiXingGate/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.example.zhixinggate;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		A1B2C3D4E5F6000000000016 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = "";
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = ZhiXingGate/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.example.zhixinggate;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		A1B2C3D4E5F6000000000011 /* Build configuration list for PBXProject "ZhiXingGate" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				A1B2C3D4E5F6000000000012 /* Debug */,
+				A1B2C3D4E5F6000000000013 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		A1B2C3D4E5F6000000000014 /* Build configuration list for PBXNativeTarget "ZhiXingGate" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				A1B2C3D4E5F6000000000015 /* Debug */,
+				A1B2C3D4E5F6000000000016 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = A1B2C3D4E5F6000000000001 /* Project object */;
+}

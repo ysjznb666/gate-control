@@ -1,0 +1,45 @@
+{
+  "pages": [
+    "pages/login/login",
+    "pages/community/community",
+    "pages/home/home",
+    "pages/qrcode/qrcode",
+    "pages/visitor/visitor",
+    "pages/records/records",
+    "pages/mine/mine",
+    "pages/bluetooth/bluetooth"
+  ],
+  "window": {
+    "navigationBarTitleText": "智行门闸",
+    "navigationBarBackgroundColor": "#1677ff",
+    "navigationBarTextStyle": "white",
+    "backgroundColor": "#f5f7fb"
+  },
+  "tabBar": {
+    "color": "#888",
+    "selectedColor": "#1677ff",
+    "list": [
+      {
+        "pagePath": "pages/home/home",
+        "text": "开门"
+      },
+      {
+        "pagePath": "pages/qrcode/qrcode",
+        "text": "开门码"
+      },
+      {
+        "pagePath": "pages/records/records",
+        "text": "记录"
+      },
+      {
+        "pagePath": "pages/mine/mine",
+        "text": "我的"
+      }
+    ]
+  },
+  "permission": {
+    "scope.bluetooth": {
+      "desc": "用于连接小区门闸蓝牙设备进行开门"
+    }
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "adminKey": "CHANGE_ME_ADMIN_KEY",
+  "demoCode": "123456",
+  "demoMode": true,
+  "deviceMode": "mock",
+  "httpDevices": {
+    "gate-main": {
+      "secret": "DEVICE_SECRET",
+      "timeoutMs": 3000,
+      "url": "http://192.168.1.100/relay/on"
+    }
+  },
+  "jwtSecret": "CHANGE_ME_IN_PRODUCTION",
+  "port": 3000,
+  "qrExpireSeconds": 30,
+  "qrSecret": "CHANGE_ME_QR_SECRET",
+  "sms": {
+    "note": "上线替换为腾讯云/阿里云短信",
+    "provider": "demo"
+  },
+  "wechat": {
+    "appId": "YOUR_APPID",
+    "appSecret": "YOUR_APPSECRET"
+  },
+  "bleSecret": "CHANGE_ME_BLE_SECRET"
+}

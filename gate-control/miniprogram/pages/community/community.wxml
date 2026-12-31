@@ -1,0 +1,5 @@
+<view class="page"><view class="title">注册到小区</view><view class="sub">选择小区并填写房屋信息（演示模式自动授权，上线由物业审核）</view>
+<view class="card" wx:for="{{list}}" wx:key="id" bindtap="pick" data-id="{{item.id}}">
+<text>{{sel===item.id?'🔵':'⚪'}} {{item.name}}</text><view class="sub">{{item.address}}</view></view>
+<input placeholder="楼栋，如 1号楼" bindinput="onB"/><input placeholder="房号，如 101" bindinput="onR"/>
+<view class="btn" bindtap="join">加入小区</view></view>

@@ -1,0 +1,10 @@
+{
+  "description": "智行门闸小程序",
+  "appid": "YOUR_APPID",
+  "compileType": "miniprogram",
+  "libVersion": "3.4.0",
+  "setting": {
+    "es6": true,
+    "minified": true
+  }
+}

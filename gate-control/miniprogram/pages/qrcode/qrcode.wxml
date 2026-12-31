@@ -1,0 +1,7 @@
+<view class="page"><view class="title">动态开门二维码</view><view class="sub">在门禁扫码器前出示，{{left}}秒后自动刷新（一次性，防截图重放）</view>
+<view style="display:flex;gap:16rpx;flex-wrap:wrap;margin-bottom:32rpx">
+<view wx:for="{{gates}}" wx:key="id" bindtap="pick" data-id="{{item.id}}"
+ style="padding:18rpx 28rpx;border-radius:999rpx;background:{{sel===item.id?'#1677ff':'#fff'}};color:{{sel===item.id?'#fff':'#333'}}">{{item.name}}</view></view>
+<view class="card" style="text-align:center"><view style="font-size:120rpx">▦</view>
+<view style="word-break:break-all;color:#666;font-size:22rpx">{{payload}}</view>
+<view class="sub" style="margin-top:16rpx">上线时用 qrcode 库把 payload 渲染成二维码图片</view></view></view>

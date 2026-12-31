@@ -1,0 +1,7 @@
+<view class="page"><view class="title">{{community?community.name:'我的小区'}}</view><view class="sub">选择门闸，点击开门</view>
+<view style="display:flex;gap:16rpx;flex-wrap:wrap;margin-bottom:40rpx">
+<view wx:for="{{gates}}" wx:key="id" bindtap="pick" data-id="{{item.id}}"
+ style="padding:18rpx 28rpx;border-radius:999rpx;background:{{sel===item.id?'#1677ff':'#fff'}};color:{{sel===item.id?'#fff':'#333'}}">{{item.name}}</view></view>
+<view bindtap="open" style="width:360rpx;height:360rpx;margin:60rpx auto;border-radius:50%;background:linear-gradient(180deg,#2b8cff,#1677ff);color:#fff;display:flex;align-items:center;justify-content:center;font-size:56rpx;box-shadow:0 20rpx 50rpx rgba(22,119,255,.35)">{{opening?'开门中…':'开门'}}</view>
+<view class="sub" style="text-align:center">远程开门指令经服务器校验权限后下发到门闸控制器</view>
+<view class="btn btn-grey" bindtap="bluetooth">蓝牙开门（靠近门闸直连）</view></view>
