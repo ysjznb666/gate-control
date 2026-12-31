@@ -1,22 +1,17 @@
 import SwiftUI
 
 struct ContentView: View {
-    @EnvironmentObject var api: APIService
+    // 免登录版：打开直接蓝牙开门，匹配码只存本机，不连后端
+    private let gates = [
+        Gate(id: "gate-main", communityId: "local", name: "小区大门", type: "gate", online: true),
+        Gate(id: "gate-west", communityId: "local", name: "西门", type: "gate", online: true),
+        Gate(id: "gate-unit", communityId: "local", name: "单元门", type: "unit", online: true)
+    ]
 
     var body: some View {
-        if api.token.isEmpty {
-            LoginView()
-        } else {
-            TabView {
-                HomeView()
-                    .tabItem { Label("开门", systemImage: "door.left.hand.open") }
-                QRCodeView()
-                    .tabItem { Label("开门码", systemImage: "qrcode") }
-                RecordsView()
-                    .tabItem { Label("记录", systemImage: "list.bullet.rectangle") }
-                MineView()
-                    .tabItem { Label("我的", systemImage: "person.crop.circle") }
-            }
+        NavigationView {
+            BluetoothView(gates: gates)
         }
+        .navigationViewStyle(.stack)
     }
 }
