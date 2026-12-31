@@ -10,8 +10,14 @@ workflows:
           PROJECT=$(find . -name "ZhiXingGate.xcodeproj" -type d | head -n 1)
           echo "找到工程: $PROJECT"
           xcodebuild -project "$PROJECT" -scheme ZhiXingGate -configuration Release -destination 'generic/platform=iOS' -derivedDataPath build/DerivedData CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" build
+          APP=$(find build/DerivedData -name "ZhiXingGate.app" -type d | head -n 1)
+          echo "APP路径: $APP"
+          ls -la "$APP"
+          rm -rf build/Payload build/ZhiXingGate-unsigned.ipa
           mkdir -p build/Payload
-          cp -R build/DerivedData/Build/Products/Release-iphoneos/ZhiXingGate.app build/Payload/
-          (cd build && zip -qry ZhiXingGate-unsigned.ipa Payload)
+          ditto "$APP" "build/Payload/ZhiXingGate.app"
+          ls -la build/Payload/ZhiXingGate.app
+          (cd build && ditto -c -k --sequesterRsrc --keepParent Payload ZhiXingGate-unsigned.ipa)
+          unzip -l build/ZhiXingGate-unsigned.ipa | head -n 30
     artifacts:
       - build/ZhiXingGate-unsigned.ipa
