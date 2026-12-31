@@ -7,9 +7,10 @@ workflows:
     scripts:
       - name: Build unsigned
         script: |
+          set -e
           PROJECT=$(find . -name "ZhiXingGate.xcodeproj" -type d | head -n 1)
           echo "找到工程: $PROJECT"
-          xcodebuild -project "$PROJECT" -scheme ZhiXingGate -configuration Release -destination 'generic/platform=iOS' -derivedDataPath build/DerivedData CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" build
+          xcodebuild -project "$PROJECT" -scheme ZhiXingGate -configuration Release -destination 'generic/platform=iOS' -derivedDataPath build/DerivedData CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" SDKROOT=iphoneos SUPPORTED_PLATFORMS="iphoneos iphonesimulator" build
           APP=$(find build/DerivedData -name "ZhiXingGate.app" -type d | head -n 1)
           echo "APP路径: $APP"
           ls -la "$APP"
